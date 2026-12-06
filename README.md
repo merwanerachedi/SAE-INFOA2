@@ -76,3 +76,16 @@ Pour arreter la pile sans supprimer le volume de developpement :
 ```powershell
 docker compose --profile test down
 ```
+
+## Tests automatiques sur GitHub
+
+Le workflow [Tests](https://github.com/merwanerachedi/SAE-INFOA2/actions/workflows/tests.yml)
+s'execute sur chaque pull request et chaque push vers `main`.
+Il construit les images API et tests, attend PostgreSQL, migre `tournois_test`
+avec Alembic, puis lance les tests existants avec pytest, sans seuil de couverture.
+Les parametres viennent de `.env.example` ; aucun secret GitHub n'est necessaire.
+Seule la base de test est demarree, dans un projet Compose `sae2-ci` separe.
+Les conteneurs sont supprimes en fin de run, meme en cas d'echec.
+
+Dans l'onglet Actions, ouvrir le run correspondant au commit a verifier :
+le job `tests` doit etre vert, avec la migration reussie et les tests passes.

@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: sae2-ci
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Construire les images API et tests
+        run: docker compose --env-file .env.example --profile test build api tests
+
+      - name: Demarrer PostgreSQL de test
+        run: docker compose --env-file .env.example --profile test up -d --wait --wait-timeout 60 db_test
+
+      - name: Migrer la base de test
+        run: >-
+          docker compose --env-file .env.example --profile test run --rm
+          -e DATABASE_URL=postgresql+psycopg://test:test_local@db_test:5432/tournois_test
+          tests alembic upgrade head
+
+      - name: Lancer pytest
+        run: docker compose --env-file .env.example --profile test run --rm tests
+
+      - name: Afficher les journaux PostgreSQL en cas d'echec
+        if: failure()
+        run: docker compose --env-file .env.example --profile test logs db_test
+
+      - name: Nettoyer les conteneurs de CI
+        if: always()
+        run: docker compose --env-file .env.example --profile test down --volumes
