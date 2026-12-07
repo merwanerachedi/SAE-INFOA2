@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 
+from app.routes.associations import routeur as routeur_associations
+
 app = FastAPI(title="Tournois du campus")
+app.include_router(routeur_associations)
 
 
 @app.get("/health")

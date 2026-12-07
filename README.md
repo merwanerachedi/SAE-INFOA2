@@ -25,6 +25,10 @@ Swagger UI : <http://127.0.0.1:8001/docs>. Le port par defaut est 8000 si
 `API_PORT` n'est pas defini. Les donnees de developpement restent dans le volume
 `donnees_postgres`.
 
+Dans Swagger UI, ouvrir `POST /associations` et envoyer `{"nom":"Club du campus"}`.
+Le statut est 201 et la reponse contient l'identifiant et le nom de l'association.
+`GET /associations` affiche la liste. Un nom vide renvoie le statut 422.
+
 ## Migrations
 
 `DATABASE_URL` configure la connexion PostgreSQL synchrone avec psycopg.
@@ -51,7 +55,7 @@ docker compose --profile test run --build --rm tests
 
 Cette commande construit l'image de test, demarre `db_test`, attend sa
 disponibilite, migre `tournois_test`, puis lance pytest. Resultat attendu :
-3 tests reussis. Aucune installation Python sur le poste n'est necessaire.
+tous les tests reussissent. Aucune installation Python sur le poste n'est necessaire.
 Le serveur de test est distinct de `db`, sans port publie, avec ses propres
 identifiants et un stockage temporaire en memoire.
 
