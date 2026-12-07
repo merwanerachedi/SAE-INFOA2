@@ -29,6 +29,10 @@ Dans Swagger UI, ouvrir `POST /associations` et envoyer `{"nom":"Club du campus"
 Le statut est 201 et la reponse contient l'identifiant et le nom de l'association.
 `GET /associations` affiche la liste. Un nom vide renvoie le statut 422.
 
+Pour ajouter un jeu, envoyer `{"nom":"Tekken 8","genre":"Combat"}` a `POST /jeux`.
+Le statut est 201. `GET /jeux` liste les jeux avec leur identifiant, leur nom et
+leur genre. Un nom ou un genre vide renvoie le statut 422.
+
 ## Migrations
 
 `DATABASE_URL` configure la connexion PostgreSQL synchrone avec psycopg.
