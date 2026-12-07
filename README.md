@@ -33,6 +33,17 @@ Pour ajouter un jeu, envoyer `{"nom":"Tekken 8","genre":"Combat"}` a `POST /jeux
 Le statut est 201. `GET /jeux` liste les jeux avec leur identifiant, leur nom et
 leur genre. Un nom ou un genre vide renvoie le statut 422.
 
+Dans `POST /tournois`, saisir les identifiants du jeu et de l'association crees.
+L'exemple utilise l'identifiant 1 pour les deux ressources.
+
+```json
+{"nom":"Tournoi du campus","date_debut":"2027-01-15","capacite":8,"association_id":1,"jeu_id":1}
+```
+
+Le statut est 201. Utiliser l'identifiant renvoye dans `GET /tournois/{tournoi_id}`
+pour relire le tournoi. Une capacite nulle renvoie 422. Un jeu ou une association
+introuvable renvoie 404.
+
 ## Migrations
 
 `DATABASE_URL` configure la connexion PostgreSQL synchrone avec psycopg.
